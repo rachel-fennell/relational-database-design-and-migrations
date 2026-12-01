@@ -5,7 +5,11 @@ List entities and attributes, decide keys and relationships with on delete rules
 
 ## Steps taken
 
-1. 
+1. Made a list for projects, tasks, users, comments, labels and one more entity the tracker needs. List each entity's attributes, types and required fields.
+2. Chose surrogate primary keys and unique constraints for natural keys along with deciding cardinality and on delete behaviour
+3. Created a mermaid erDiagram for the database
+4. Created a schema for the database in dependency order
+5. Ran the schema in a local postgres:18 container to create the tables
 
 ## Commands
 erDiagram
