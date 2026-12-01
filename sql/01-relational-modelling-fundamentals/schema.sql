@@ -39,6 +39,9 @@ CREATE TABLE tasks (
         ON DELETE SET NULL
 );
 
+/* 
+Ignoring adding in comments table as not mentioned in the task to be created but stated in erdiagram. If needed, can be added as below:
+
 -- COMMENTS
 CREATE TABLE comments (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -56,7 +59,7 @@ CREATE TABLE comments (
         FOREIGN KEY (author_id)
         REFERENCES users(id)
         ON DELETE RESTRICT
-);
+); */
 
 -- LABELS
 CREATE TABLE labels (

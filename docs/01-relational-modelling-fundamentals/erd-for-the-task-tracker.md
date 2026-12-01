@@ -61,6 +61,20 @@ erDiagram
         bigint label_id FK "on delete restrict"
     }
 
+docker run --name task-tracker-db \
+  -e POSTGRES_PASSWORD=password \
+  -p 5432:5432 \
+  -d postgres:18
+
+docker ps
+docker start task-tracker-db
+docker exec -it task-tracker-db psql -U postgres
+docker exec -i task-tracker-db psql -U postgres < sql/01-relational-modelling-fundamentals/schema.sql
+docker exec -it task-tracker-db psql -U postgres
+\dt
+
+    
+
 ## Results
 projects    
 id              bigint      pk
@@ -110,6 +124,25 @@ assigned user has many tasks            one to many
 tasks has one or zero asigneed user     many to one (optional? zero or one)
 user has many comments (author_id)      one to many
 comment has one user (author_id)        many to one
+
+rachel@Mac relational-database-design-and-migrations % docker exec -i task-tracker-db psql -U postgres < sql/01-relational-modelling-fundamentals/schema.sql
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+postgres=# \dt
+             List of tables
+ Schema |    Name     | Type  |  Owner
+--------+-------------+-------+----------
+ public | labels      | table | postgres
+ public | projects    | table | postgres
+ public | task_labels | table | postgres
+ public | tasks       | table | postgres
+ public | users       | table | postgres
+(5 rows)
+
 
 ## Observations
 
