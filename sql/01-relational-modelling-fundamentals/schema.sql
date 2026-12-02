@@ -69,20 +69,20 @@ CREATE TABLE labels (
 
 -- TASK_LABELS (JUNCTION TABLE)
 CREATE TABLE task_labels (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    task_id BIGINT NOT NULL,
-    label_id BIGINT NOT NULL,
-
-    CONSTRAINT fk_task_label_task
-        FOREIGN KEY (task_id)
-        REFERENCES tasks(id)
-        ON DELETE CASCADE,
-
-    CONSTRAINT fk_task_label_label
-        FOREIGN KEY (label_id)
-        REFERENCES labels(id)
-        ON DELETE RESTRICT,
-
-    CONSTRAINT unique_task_label
-        UNIQUE (task_id, label_id)
+    task_id  BIGINT NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
+    label_id BIGINT NOT NULL REFERENCES labels (id) ON DELETE CASCADE,
+    PRIMARY KEY (task_id, label_id)
 );
+
+/*
+PROJECTS||--o{TASKS:"has"
+	USERS||--o{TASKS:"owns"
+	USERS}o--o|TASKS:"assigns"
+	USERS||--o{COMMENTS:"authors"
+	TASKS||--o{COMMENTS:"has"
+	TASKS}o--||PROJECTS:"belongsTo"
+	COMMENTS}o--||TASKS:"belongsTo"
+	COMMENTS}o--||USERS:"authoredBy"
+	TASKS}o--o{LABELS:"hasTags"
+	LABELS}o--o{TASKS:"taggedOn"
+    /* 

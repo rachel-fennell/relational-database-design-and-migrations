@@ -1,4 +1,3 @@
-
 # Exercise title
 
 ## Goal
