@@ -4,8 +4,11 @@
 Write V1 and V2 migrations and a repeatable view, apply them with the Flyway Docker image, inspect the history table, trigger and read a checksum validation error, re-run the repeatable migration, and integrate the scripts with Spring Boot. 
 
 ## Steps taken
-1. 
-
+1. Created V1 sql and applied against empty postgres database using flyway docker image
+2. Recorded the result of select version, description, checksum, success from flyway_schema_history
+3. Wrote V2 sql and R sql then migrated
+4. Tested validation by adding a comment to V1, run flyway then reverted the edit
+5. Itegrated springboot into flyway and ran validation
 
 ## Commands
 docker run --rm --network host -v "$PWD/db/migration:/flyway/sql" flyway/flyway \
@@ -74,6 +77,11 @@ Migrating schema "public" with repeatable migration "open tasks view"
  project_name
  created_at
 (6 rows)
+
+
+task-api-1  | {"@timestamp":"2026-12-07T12:34:58.872296381Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":1,"thread":{"name":"main"}},"service":{"name":"task-api","version":"0.0.1-SNAPSHOT","node":{}},"message":"Successfully validated 1 migration (execution time 00:00.007s)","ecs":{"version":"8.11"}}
+
+task-api-1  | {"@timestamp":"2026-12-07T12:34:58.921062756Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1,"thread":{"name":"main"}},"service":{"name":"task-api","version":"0.0.1-SNAPSHOT","node":{}},"message":"Successfully applied 1 migration to schema \"public\", now at version v1 (execution time 00:00.004s)","ecs":{"version":"8.11"}}
 
 ## Observations
 
