@@ -1,0 +1,1 @@
+create index concurrently ix_tasks_due_on on tasks (due_on);
