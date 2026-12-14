@@ -13,5 +13,6 @@ public class Task {
   public String status = "OPEN";
   public LocalDate dueDate;
   public Instant completedAt;
+  @ManyToOne @JoinColumn(name = "project_id") public Project project;
 }
 

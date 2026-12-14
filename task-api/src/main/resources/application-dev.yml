@@ -1,0 +1,10 @@
+# application-dev.yml
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace      # bound parameter values
+spring:
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true            # logs query counts per session

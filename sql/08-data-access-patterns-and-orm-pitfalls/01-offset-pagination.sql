@@ -1,0 +1,21 @@
+-- Page 1
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, due_date
+FROM tasks
+ORDER BY due_date, id
+LIMIT 20 OFFSET 0;
+
+-- Page 100
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, due_date
+FROM tasks
+ORDER BY due_date, id
+LIMIT 20 OFFSET 1980;
+
+-- Page 5000
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, due_date
+FROM tasks
+ORDER BY due_date, id
+LIMIT 20 OFFSET 99980;
+

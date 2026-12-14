@@ -42,4 +42,9 @@ public class TaskService {
 
   @Transactional
   public void delete(long id) { tasks.delete(get(id)); }
+
+  public List<Task> findByProjectID (long projectId) {
+    return tasks.findByProjectId(projectId);
+  }
+
 }

@@ -11,6 +11,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -24,6 +27,10 @@ public class TaskController {
   @GetMapping public List<Task> list() { return service.findAll(); }
   @GetMapping("/{id}") public Task get(@PathVariable long id) { return service.get(id); }
 
+  @GetMapping("/by-project/{projectId}") public List<Task> getByProjectId(@PathVariable long projectId) {
+    return service.findByProjectID(projectId); 
+  }
+  
   @PostMapping @ResponseStatus(HttpStatus.CREATED)
   public Task create(@Valid @RequestBody CreateTaskRequest request) {
     return service.create(request.title(), request.dueDate());
@@ -38,4 +45,6 @@ public class TaskController {
   static class ClockConfig {
     @Bean Clock clock() { return Clock.systemUTC(); }
   }
+
+
 }
